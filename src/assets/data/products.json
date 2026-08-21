@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 15",
+    "category": "Mobile",
+    "price": 60000,
+    "stock": 25,
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "iPhone 16 Pro",
+    "category": "Mobile",
+    "price": 80000,
+    "stock": 18,
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "iPhone 17 Pro Max",
+    "category": "Mobile",
+    "price": 120000,
+    "stock": 10,
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "name": "Dell Inspiron",
+    "category": "Laptop",
+    "price": 62999,
+    "stock": 0,
+    "status": "Inactive"
+  },
+  {
+    "id": 5,
+    "name": "Sony WH-1000XM5",
+    "category": "Headphones",
+    "price": 29999,
+    "stock": 12,
+    "status": "Active"
+  },
+  {
+    "id": 6,
+    "name": "Logitech MX Master 3S",
+    "category": "Accessories",
+    "price": 8999,
+    "stock": 30,
+    "status": "Active"
+  },
+  {
+    "id": 7,
+    "name": "iPad Air",
+    "category": "Tablet",
+    "price": 59999,
+    "stock": 8,
+    "status": "Active"
+  },
+  {
+    "id": 8,
+    "name": "Apple Watch Series 9",
+    "category": "Wearable",
+    "price": 41999,
+    "stock": 15,
+    "status": "Active"
+  }
+]
