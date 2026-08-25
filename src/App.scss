@@ -33,14 +33,18 @@
     }
   }
 }
-.dashboard{
+.layoutWrap{
+  display: flex;
+  width: 100%;
+}
+.layoutMain{
   width: calc(100% - 200px);
   height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
   main{
-    min-height: calc(100vh - 92px);
+    min-height: calc(100vh - 120px);
     margin: 0;
     padding: 16px;
   }
@@ -87,8 +91,8 @@ header{
     line-height: 40px;
   }
 }
-//Product List
-.product-list{
+
+.section-wrap{
   table{
     width: 100%;
     border-spacing: 0;
@@ -118,6 +122,61 @@ header{
       margin: 0;
       font-size: 24px;
       line-height: 30px;
+    }
+  }
+}
+.btn-icon{
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 10px;
+}
+
+.pagination{
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.addEditForm{
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    & > div{
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 300px;
+    }
+    .form-buttons{
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-direction: row;
+    }
+  }
+}
+
+.dashboard-cards{
+  display: flex;
+  gap: 20px;
+  .card{
+    border: solid 1px rgba(244, 243, 236, 0.1);
+    border-radius: 6px;
+    width: 25%;
+    padding: 15px;
+    h3{
+      font-size: 24px;
+      margin: 0 0 20px 0;
+    }
+    div{
+      font-size: 36px;
     }
   }
 }

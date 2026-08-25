@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { addProduct } from "../../context/product/productSlice";
-import Sidebar from "../../components/dashboard/Sidebar";
-import Header from "../../components/dashboard/Header";
+import Sidebar from "../../components/layout/Sidebar";
+import Header from "../../components/layout/Header";
 
 function AddProduct() {
   const dispatch = useDispatch();
@@ -32,91 +32,58 @@ function AddProduct() {
   };
 
   return (
-    <>
-        <Sidebar />
-        <div className="dashboard">
-            <Header />                
-            <main className="product-main">
-                <section className="product-list">
-                    <div className="product-list-header">
-                        <h2>Add Product</h2>
-                    </div>
-                    <div>
-                        <form onSubmit={handleSubmit}>
-                            <div>
-                            <label>Product Name</label>
-                            <br />
-
-                            <input
-                                type="text"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                required
-                            />
-                            </div>
-
-                            <br />
-
-                            <div>
-                            <label>Category</label>
-                            <br />
-
-                            <input
-                                type="text"
-                                value={category}
-                                onChange={(e) => setCategory(e.target.value)}
-                                required
-                            />
-                            </div>
-
-                            <br />
-
-                            <div>
-                            <label>Price</label>
-                            <br />
-
-                            <input
-                                type="number"
-                                value={price}
-                                onChange={(e) => setPrice(e.target.value)}
-                                required
-                            />
-                            </div>
-
-                            <br />
-
-                            <div>
-                            <label>Stock</label>
-                            <br />
-
-                            <input
-                                type="number"
-                                value={stock}
-                                onChange={(e) => setStock(e.target.value)}
-                                required
-                            />
-                            </div>
-
-                            <br />
-
-                            <button type="submit">
-                            Add Product
-                            </button>
-
-                            {" "}
-
-                            <button
-                            type="button"
-                            onClick={() => navigate("/products")}
-                            >
-                            Cancel
-                            </button>
-                        </form>
-                    </div>
-                </section>
-            </main>
-        </div>
-    </>
+    <section className="addEditForm">
+        <h2>Add Product</h2>
+        <form onSubmit={handleSubmit}>
+            <div>
+            <label>Product Name</label>
+            <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+            />
+            </div>
+            <div>
+                <label>Category</label>
+                <input
+                    type="text"
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    required
+                />
+            </div>
+            <div>
+                <label>Price</label>
+                <input
+                    type="number"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    required
+                />
+            </div>
+            <div>
+                <label>Stock</label>
+                <input
+                    type="number"
+                    value={stock}
+                    onChange={(e) => setStock(e.target.value)}
+                    required
+                />
+            </div>
+            <div className="form-buttons">
+                <button type="submit">
+                    Add Product
+                </button>
+                <button
+                type="button"
+                onClick={() => navigate("/products")}
+                >
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </section>
   );
 }
 

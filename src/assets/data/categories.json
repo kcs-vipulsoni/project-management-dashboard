@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Mobile",
+    "description": "Mobile phones and smartphones",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Laptop",
+    "description": "Laptops and notebooks",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Headphones",
+    "description": "Wired and wireless headphones",
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "name": "Accessories",
+    "description": "Mobile and computer accessories",
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "name": "Tablet",
+    "description": "Tablets and iPads",
+    "status": "Inactive"
+  }
+]

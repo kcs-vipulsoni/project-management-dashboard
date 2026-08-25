@@ -1,13 +1,16 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-function ProtectedRoute({ children }) {
-    const { isAuthenticated } = useSelector((state) => state.auth);
+function ProtectedRoute() {
+  const isAuthenticated = useSelector(
+    (state) => state.auth.isAuthenticated
+  );
 
-    if (!isAuthenticated) {
-        return <Navigate to="/login" />;
-    }
-    return children;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" />;
+  }
+
+  return <Outlet />;
 }
 
 export default ProtectedRoute;

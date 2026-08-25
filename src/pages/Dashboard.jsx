@@ -1,55 +1,54 @@
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { logout } from "../context/auth/authSlice";
-import Sidebar from "../components/dashboard/Sidebar";
-import Header from "../components/dashboard/Header";
-import StatsCard from "../components/dashboard/StatsCard";
+import { useSelector } from "react-redux";
 
 function Dashboard() {
-    const dispatch = useDispatch();
-    const navigate = useNavigate();
-    const { user } = useSelector((state) => state.auth);
+  const products = useSelector(
+    (state) => state.products || []
+  );
 
-    const handleLogout = () => {
-        dispatch(logout());
-        navigate("/login");
-    };
+  const categories = useSelector(
+    (state) => state.categories || []
+  );
 
-    return (
-        <>
-            <Sidebar />
-            <div className="dashboard">
-                <Header />                
-                <main className="dashboard-main">
-                    <section>
-                        <h1>Dashboard</h1>
-                        <h2>Welcome, {user.name}</h2>
-                        <div>{user.email}</div>
-                        <div>Role: {user.role}</div>
-                        <div>
-                            <StatsCard
-                            title="Total Products"
-                            value="120"
-                            />
-                            <StatsCard
-                            title="Total Categories"
-                            value="12"
-                            />
+  const totalProducts = products.length;
 
-                            <StatsCard
-                            title="Active Products"
-                            value="105"
-                            />
-                            <StatsCard
-                            title="Low Stock"
-                            value="15"
-                            />
-                        </div>
-                    </section>
-                </main>
+  const totalCategories = categories.length;
+
+  const activeProducts = products.filter(
+    (product) => product.status === "Active"
+  ).length;
+
+  const inactiveProducts = products.filter(
+    (product) => product.status === "Inactive"
+  ).length;
+
+  return (
+    <section className="section-wrap">
+        <div className="section-wrap-header">
+            <h2>Dashboard</h2>
+        </div>
+        <div className="dashboard-cards">
+            <div className="card">
+                <h3>Total Products</h3>
+                <div>{totalProducts}</div>
             </div>
-        </>
-    );
+
+            <div className="card">
+                <h3>Total Categories</h3>
+                <div>{totalCategories}</div>
+            </div>
+
+            <div className="card">
+                <h3>Active Products</h3>
+                <div>{activeProducts}</div>
+            </div>
+
+            <div className="card">
+                <h3>Inactive Products</h3>
+                <div>{inactiveProducts}</div>
+            </div>
+        </div>
+    </section>
+  );
 }
 
 export default Dashboard;
