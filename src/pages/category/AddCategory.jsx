@@ -70,7 +70,7 @@ function AddCategory() {
                     </option>
                 </select>
             </div>
-            <div class="form-buttons">
+            <div className="form-buttons">
                 <button type="submit">
                     Add Category
                 </button>
