@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@rysun.com",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "name": "Nikul",
+    "email": "nik@rysun.com",
+    "role": "manager"
+  },
+  {
+    "id": 3,
+    "name": "Vipul",
+    "email": "vip@rysun.com",
+    "role": "user"
+  }
+]
