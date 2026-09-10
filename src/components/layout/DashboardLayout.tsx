@@ -1,13 +1,13 @@
 import { Outlet } from "react-router-dom";
 
-import Sidebar from "./Sidebar";
-import Header from "./Header";
+import Sidebar from "@/components/layout/Sidebar";
+import Header from "@/components/layout/Header";
 
 function DashboardLayout() {
   return (
-    <div className="layoutWrap">
+    <div className="layout-wrap">
       <Sidebar />
-      <div className="layoutMain">
+      <div className="layout-main">
         <Header />
         <main>
           <Outlet />

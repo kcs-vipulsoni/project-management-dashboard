@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAppDispatch } from "../../hooks/redux";
-import { loginUser } from "../../store/auth/authThunks";
+import { useAppDispatch } from "@/hooks/redux";
+import { loginUser } from "@/store/auth/authThunks";
+import FormField from "@/components/common/FormField";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -35,20 +36,22 @@ function Login() {
         >
         <div className="login-box">
           <h1>Login</h1>
+          <FormField label="">
             <input
               type="email"
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-
+          </FormField>
+          <FormField label="">
             <input
               type="password"
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-
+          </FormField>
             <button type="submit">
               Login
             </button>

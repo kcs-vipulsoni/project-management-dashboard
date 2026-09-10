@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../hooks/redux";
-import { updateCategory, type Category } from "../../store/category/categorySlice";
+import { useAppDispatch, useAppSelector } from "@/hooks/redux";
+import {
+  updateCategory,
+  type Category,
+} from "@/store/category/categorySlice";
+import FormField from "@/components/common/FormField";
 
 function EditCategory() {
   const { id } = useParams<{ id: string }>();
@@ -15,81 +19,87 @@ function EditCategory() {
     )
   );
 
-  const [name, setName] = useState(
-    category?.name || ""
-  );
-
+  const [name, setName] = useState(category?.name || "");
   const [description, setDescription] = useState(
     category?.description || ""
   );
-
   const [status, setStatus] =
     useState<Category["status"]>(
       category?.status || "Active"
     );
+  const [error, setError] = useState("");
 
   if (!category) {
     return <h2>Category not found</h2>;
   }
 
+  const handleSubmit = () => {
+    if (!name.trim()) {
+      setError("Category name is required.");
+      return;
+    }
+
+    if (!description.trim()) {
+      setError("Description is required.");
+      return;
+    }
+
+    setError("");
+
+    const updatedCategory: Category = {
+      id: category.id,
+      name: name.trim(),
+      description: description.trim(),
+      status,
+    };
+
+    dispatch(updateCategory(updatedCategory));
+
+    navigate("/categories");
+  };
+
   return (
-    <section className="addEditForm">
+    <section className="add-edit-form">
       <h2>Edit Category</h2>
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
-
-          const updatedCategory: Category = {
-            id: category.id,
-            name,
-            description,
-            status,
-          };
-
-          dispatch(updateCategory(updatedCategory));
-
-          navigate("/categories");
+          handleSubmit();
         }}
       >
-        <div>
-          <label>Category Name</label>
-
+        <FormField label="Category Name">
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            required
           />
-        </div>
+        </FormField>
 
-        <div>
-          <label>Description</label>
-
+        <FormField label="Description">
           <textarea
             value={description}
-            onChange={(e) =>
-              setDescription(e.target.value)
-            }
-            required
+            onChange={(e) => setDescription(e.target.value)}
           />
-        </div>
+        </FormField>
 
-        <div>
-          <label>Status</label>
-
+        <FormField label="Status">
           <select
             value={status}
             onChange={(e) =>
-              setStatus(
-                e.target.value as Category["status"]
-              )
+              setStatus(e.target.value as Category["status"])
             }
           >
             <option value="Active">Active</option>
             <option value="Inactive">Inactive</option>
           </select>
-        </div>
+        </FormField>
+
+        {error && (
+          <p className="form-error">
+            {error}
+          </p>
+        )}
 
         <div className="form-buttons">
           <button type="submit">

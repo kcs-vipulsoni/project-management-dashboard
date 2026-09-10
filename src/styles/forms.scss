@@ -1,0 +1,30 @@
+.form-field{
+  display: flex;
+  input{
+    width: 100%;
+  }
+}
+.add-edit-form{
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    & > div{
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 300px;
+    }
+    .form-buttons{
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-direction: row;
+    }
+  }
+}

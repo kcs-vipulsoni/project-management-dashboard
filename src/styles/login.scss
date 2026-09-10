@@ -1,0 +1,36 @@
+.login-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 10px;
+}
+.login-wrap{
+  .login-box{
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 300px;
+    input{
+      padding: 7px 5px;
+    }
+    button{
+      font-size: 16px;
+      padding: 7px 5px;
+      background: var(--button-primary);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      &:hover{
+        opacity: 0.8;
+      }
+    }
+  }
+}

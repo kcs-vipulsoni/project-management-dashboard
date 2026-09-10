@@ -1,21 +1,21 @@
 import { Routes, Route } from "react-router-dom";
 
-import HomeRedirect from "./HomeRedirect";
+import HomeRedirect from "@/routes/HomeRedirect";
 
-import Login from "../pages/auth/Login";
-import Dashboard from "../pages/Dashboard";
-import NotFound from "../pages/404";
+import Login from "@/pages/auth/Login";
+import Dashboard from "@/pages/Dashboard";
+import NotFound from "@/pages/404";
 
-import ProductList from "../pages/product/ProductList";
-import AddProduct from "../pages/product/AddProduct";
-import EditProduct from "../pages/product/EditProduct";
+import ProductList from "@/pages/product/ProductList";
+import AddProduct from "@/pages/product/AddProduct";
+import EditProduct from "@/pages/product/EditProduct";
 
-import CategoryList from "../pages/category/CategoryList";
-import AddCategory from "../pages/category/AddCategory";
-import EditCategory from "../pages/category/EditCategory";
+import CategoryList from "@/pages/category/CategoryList";
+import AddCategory from "@/pages/category/AddCategory";
+import EditCategory from "@/pages/category/EditCategory";
 
-import DashboardLayout from "../components/layout/DashboardLayout";
-import ProtectedRoute from "../components/auth/ProtectedRoute"
+import DashboardLayout from "@/components/layout/DashboardLayout";
+import ProtectedRoute from "@/components/auth/ProtectedRoute"
 
 
 function AppRoutes() {

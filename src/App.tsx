@@ -1,8 +1,7 @@
-import AppRoute from "./routes/AppRoutes";
-import './styles/App.scss'
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  return <AppRoute />;
+  return <AppRoutes />;
 }
 
 export default App;

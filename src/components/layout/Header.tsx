@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../hooks/redux";
-import { logoutUser } from "../../store/auth/authThunks";
+import { useAppDispatch, useAppSelector } from "@/hooks/redux";
+import { logoutUser } from "@/store/auth/authThunks";
 
 function Header() {
   const dispatch = useAppDispatch();
